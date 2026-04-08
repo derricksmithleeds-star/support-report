@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support Report — Reporting Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple: #3D1F6E;
+    --purple-mid: #5B2D8E;
+    --purple-light: #8B5BBF;
+    --purple-pale: #F0EBF8;
+    --purple-xpale: #FAF7FD;
+    --ink: #1A1025;
+    --ink-soft: #3D3050;
+    --muted: #7B6F8A;
+    --rule: #E2D9EE;
+    --white: #FFFFFF;
+    --exit-bg: #7C2D12;
+    --exit-text: #FEF3C7;
+    --success: #166534;
+    --success-bg: #DCFCE7;
+    --warning-bg: #FFF7ED;
+    --warning-border: #FED7AA;
+    --warning-text: #92400E;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --sidebar-w: 220px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--white);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 32px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .nav-back {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.15s;
+  }
+  .nav-back:hover { color: var(--purple); }
+
+  .nav-divider {
+    width: 1px;
+    height: 18px;
+    background: var(--rule);
+  }
+
+  .nav-wordmark {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--purple);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .btn-exit {
+    background: var(--exit-bg);
+    color: var(--exit-text);
+    border: none;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: opacity 0.15s;
+  }
+  .btn-exit:hover { opacity: 0.85; }
+
+  /* ── PROGRESS ── */
+  .progress-bar {
+    background: var(--purple-xpale);
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 32px;
+  }
+
+  .progress-steps {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    max-width: 600px;
+  }
+
+  .prog-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .prog-step-inner {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .prog-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--rule);
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .prog-dot.done {
+    background: var(--success);
+    border-color: var(--success);
+    color: white;
+  }
+
+  .prog-dot.active {
+    background: var(--purple-mid);
+    border-color: var(--purple-mid);
+    color: white;
+  }
+
+  .prog-label {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .prog-label.active {
+    color: var(--purple);
+    font-weight: 500;
+  }
+
+  .prog-line {
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+    margin: 0 8px;
+  }
+
+  /* ── LAYOUT ── */
+  .page-body {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) 1fr;
+    min-height: calc(100vh - 105px);
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    border-right: 1px solid var(--rule);
+    padding: 24px 16px;
+    background: var(--purple-xpale);
+    position: sticky;
+    top: 105px;
+    height: calc(100vh - 105px);
+    overflow-y: auto;
+  }
+
+  .sidebar-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    padding: 0 8px;
+  }
+
+  .platform-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-bottom: 20px;
+  }
+
+  .platform-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    font-family: var(--sans);
+    width: 100%;
+    text-align: left;
+    transition: background 0.12s;
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+  .platform-btn:hover { background: var(--purple-pale); }
+
+  .platform-btn.active {
+    background: var(--purple-mid);
+    color: white;
+    font-weight: 500;
+  }
+
+  .platform-status {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--rule);
+    flex-shrink: 0;
+  }
+  .platform-btn.active .platform-status { background: rgba(255,255,255,0.5); }
+  .platform-btn.done .platform-status { background: var(--success); }
+
+  .sidebar-add {
+    padding: 8px 12px;
+    border: 1px dashed var(--rule);
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    cursor: pointer;
+    background: transparent;
+    font-family: var(--sans);
+    width: 100%;
+    text-align: center;
+    transition: border-color 0.12s, color 0.12s;
+  }
+  .sidebar-add:hover { border-color: var(--purple-light); color: var(--purple-mid); }
+
+  .sidebar-divider {
+    height: 1px;
+    background: var(--rule);
+    margin: 20px 0;
+  }
+
+  .sidebar-support-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    padding: 0 8px;
+  }
+
+  .support-link {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--purple-mid);
+    text-decoration: none;
+    transition: background 0.12s;
+    margin-bottom: 2px;
+  }
+  .support-link:hover { background: var(--purple-pale); }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    padding: 32px 40px;
+    max-width: 780px;
+  }
+
+  /* Platform header */
+  .platform-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .platform-title {
+    font-family: var(--serif);
+    font-size: 32px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .platform-meta {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .last-checked {
+    font-size: 11px;
+    background: var(--purple-xpale);
+    border: 1px solid var(--rule);
+    color: var(--muted);
+    padding: 4px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  /* Sections */
+  .content-section {
+    margin-bottom: 32px;
+  }
+
+  .content-section-title {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--purple-mid);
+    margin-bottom: 16px;
+  }
+
+  /* Steps */
+  .steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .step-row {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--purple-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--purple-mid);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .step-content { flex: 1; }
+
+  .step-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+
+  .step-body {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.55;
+    font-weight: 300;
+  }
+
+  .platform-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--purple-xpale);
+    border: 1px solid var(--purple-pale);
+    color: var(--purple-mid);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.12s;
+  }
+  .platform-link:hover { background: var(--purple-pale); }
+
+  /* Notices */
+  .notice {
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.55;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 24px;
+  }
+
+  .notice.warning {
+    background: var(--warning-bg);
+    border: 1px solid var(--warning-border);
+    color: var(--warning-text);
+  }
+
+  .notice.info {
+    background: var(--purple-xpale);
+    border: 1px solid var(--rule);
+    color: var(--ink-soft);
+  }
+
+  .notice-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .notice.warning .notice-dot { background: #F59E0B; }
+  .notice.info .notice-dot { background: var(--purple-light); }
+
+  /* Template box */
+  .template-box {
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+
+  .template-header {
+    background: var(--purple-xpale);
+    border-bottom: 1px solid var(--rule);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .template-header-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--purple-mid);
+    letter-spacing: 0.03em;
+  }
+
+  .template-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .btn-edit {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--white);
+    border: 1px solid var(--rule);
+    padding: 5px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: var(--sans);
+    transition: border-color 0.12s;
+  }
+  .btn-edit:hover { border-color: var(--purple-light); color: var(--purple-mid); }
+
+  .btn-copy {
+    font-size: 12px;
+    color: white;
+    background: var(--purple-mid);
+    border: none;
+    padding: 5px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: var(--sans);
+    font-weight: 500;
+    transition: background 0.12s;
+  }
+  .btn-copy:hover { background: var(--purple); }
+  .btn-copy.copied { background: var(--success); }
+
+  .template-body {
+    padding: 20px;
+    background: var(--white);
+  }
+
+  .template-meta {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 4px 12px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .meta-key {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+    padding: 3px 0;
+  }
+
+  .meta-val {
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-weight: 500;
+    padding: 3px 0;
+  }
+
+  .template-text {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  .template-text p { margin-bottom: 10px; }
+  .template-text p:last-child { margin-bottom: 0; }
+
+  .anon-line {
+    display: block;
+    margin-top: 14px;
+    padding: 10px 12px;
+    background: var(--purple-xpale);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--purple-mid);
+    font-style: italic;
+    line-height: 1.55;
+  }
+
+  /* Checklist */
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s;
+    background: var(--white);
+  }
+  .check-item:hover { border-color: var(--purple-light); }
+  .check-item.checked { background: var(--success-bg); border-color: #86EFAC; }
+
+  .check-box {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 2px solid var(--rule);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: transparent;
+    transition: all 0.12s;
+  }
+  .check-item.checked .check-box {
+    background: var(--success);
+    border-color: var(--success);
+    color: white;
+  }
+
+  .check-text {
+    flex: 1;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .check-item.checked .check-text { color: var(--success); }
+
+  .check-badge {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .badge-rec { background: #DCFCE7; color: #166534; }
+  .badge-opt { background: var(--purple-xpale); color: var(--purple-mid); }
+  .badge-help { background: #F0F9FF; color: #0369A1; }
+
+  /* Next platform */
+  .next-platform {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: var(--purple-xpale);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    margin-bottom: 32px;
+  }
+
+  .next-platform-text {
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  .next-platform-text strong {
+    color: var(--purple-mid);
+    font-weight: 500;
+  }
+
+  .btn-next {
+    background: var(--purple);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.12s;
+    white-space: nowrap;
+  }
+  .btn-next:hover { background: var(--purple-mid); }
+
+  /* Police + support panel */
+  .bottom-panel {
+    border-top: 1px solid var(--rule);
+    padding-top: 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 8px;
+  }
+
+  .panel-card {
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--purple-mid);
+    border-radius: 10px;
+    padding: 18px 20px;
+    background: var(--white);
+  }
+
+  .panel-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .panel-body {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 10px;
+    font-weight: 300;
+  }
+
+  .panel-link {
+    font-size: 13px;
+    color: var(--purple-mid);
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .panel-link:hover { text-decoration: underline; }
+
+  .org-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .org-pill {
+    background: var(--purple-xpale);
+    border: 1px solid var(--rule);
+    color: var(--purple-mid);
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: background 0.12s;
+  }
+  .org-pill:hover { background: var(--purple-pale); }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+  }
+
+  .footer-left { font-size: 11px; color: var(--muted); }
+
+  .footer-feedback {
+    font-size: 12px;
+    color: var(--purple-mid);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    transition: border-color 0.12s;
+  }
+  .footer-feedback:hover { border-color: var(--purple-mid); }
+
+  /* Responsive */
+  @media (max-width: 800px) {
+    .page-body { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--rule); }
+    .main { padding: 24px 20px; }
+    .bottom-panel { grid-template-columns: 1fr; }
+    .progress-steps { overflow-x: auto; }
+    nav { padding: 0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <a href="support-report-homepage.html" class="nav-back">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M11 7H3M7 3L3 7L7 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Back
+    </a>
+    <div class="nav-divider"></div>
+    <a href="support-report-homepage.html" class="nav-wordmark">Support Report</a>
+  </div>
+  <button class="btn-exit" onclick="window.location.href='https://www.bbc.co.uk/weather'">
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5.5" stroke="currentColor" stroke-opacity="0.6"/><path d="M4 4L8 8M8 4L4 8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Quick exit
+  </button>
+</nav>
+
+<!-- PROGRESS -->
+<div class="progress-bar">
+  <div class="progress-steps">
+    <div class="prog-step">
+      <div class="prog-step-inner">
+        <div class="prog-dot done">✓</div>
+        <span class="prog-label">Who you are</span>
+      </div>
+      <div class="prog-line"></div>
+    </div>
+    <div class="prog-step">
+      <div class="prog-step-inner">
+        <div class="prog-dot done">✓</div>
+        <span class="prog-label">Platform</span>
+      </div>
+      <div class="prog-line"></div>
+    </div>
+    <div class="prog-step">
+      <div class="prog-step-inner">
+        <div class="prog-dot done">✓</div>
+        <span class="prog-label">What happened</span>
+      </div>
+      <div class="prog-line"></div>
+    </div>
+    <div class="prog-step">
+      <div class="prog-step-inner">
+        <div class="prog-dot active">4</div>
+        <span class="prog-label active">Your guide</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-label">Platforms to report on</div>
+    <div class="platform-list">
+      <button class="platform-btn active" onclick="switchPlatform(this, 'tinder')">
+        Tinder
+        <div class="platform-status"></div>
+      </button>
+      <button class="platform-btn" onclick="switchPlatform(this, 'hinge')">
+        Hinge
+        <div class="platform-status"></div>
+      </button>
+      <button class="platform-btn" onclick="switchPlatform(this, 'bumble')">
+        Bumble
+        <div class="platform-status"></div>
+      </button>
+      <button class="platform-btn" onclick="switchPlatform(this, 'badoo')">
+        Badoo
+        <div class="platform-status"></div>
+      </button>
+    </div>
+    <button class="sidebar-add">+ Add another platform</button>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-support-label">Get support now</div>
+    <a href="https://www.victimsupport.org.uk" target="_blank" class="support-link">Victim Support</a>
+    <a href="https://www.womensaid.org.uk" target="_blank" class="support-link">Women's Aid</a>
+    <a href="https://www.stalkinghelpline.org" target="_blank" class="support-link">Stalking Helpline</a>
+    <a href="https://rapecrisis.org.uk" target="_blank" class="support-link">Rape Crisis</a>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- Platform header -->
+    <div class="platform-header">
+      <div>
+        <h1 class="platform-title" id="platform-title">Tinder</h1>
+        <div class="platform-meta" id="platform-meta">Match Group · In-app reporting and external form available</div>
+      </div>
+      <div class="last-checked">Checked Jan 2025</div>
+    </div>
+
+    <!-- No account notice -->
+    <div class="notice warning">
+      <div class="notice-dot"></div>
+      <div>
+        <strong>Don't have a Tinder account?</strong> You can still report using their external web form. The link below takes you directly to it — no login needed.
+      </div>
+    </div>
+
+    <!-- HOW TO REPORT -->
+    <div class="content-section">
+      <div class="content-section-title">How to report on Tinder</div>
+      <div class="steps-list">
+        <div class="step-row">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Open the match or conversation</div>
+            <div class="step-body">Go to the match list, find the person's profile, and tap their name to open the conversation.</div>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Tap the flag icon</div>
+            <div class="step-body">In the top right of their profile or conversation, tap the shield or flag icon to access the report options.</div>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Select the category and submit</div>
+            <div class="step-body">Choose the most relevant category for what happened. Use the additional comments box to paste your report template from below.</div>
+          </div>
+        </div>
+      </div>
+      <a href="https://www.help.tinder.com/hc/en-us/articles/115003359426" target="_blank" class="platform-link">
+        Go to Tinder's reporting page
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2V7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <!-- TEMPLATE -->
+    <div class="content-section">
+      <div class="content-section-title">Your report template</div>
+
+      <div class="template-box">
+        <div class="template-header">
+          <div class="template-header-label">Pre-filled from your answers — copy and paste into the form</div>
+          <div class="template-actions">
+            <button class="btn-edit">Edit</button>
+            <button class="btn-copy" id="copy-btn" onclick="copyTemplate()">Copy all</button>
+          </div>
+        </div>
+        <div class="template-body" id="template-content">
+          <div class="template-meta">
+            <div class="meta-key">Platform</div>
+            <div class="meta-val">Tinder</div>
+            <div class="meta-key">Behaviour type</div>
+            <div class="meta-val">Harassment and threatening messages</div>
+            <div class="meta-key">Reported by</div>
+            <div class="meta-val">Person directly affected</div>
+            <div class="meta-key">Anonymity</div>
+            <div class="meta-val">Requested — please do not share my details</div>
+          </div>
+          <div class="template-text">
+            <p>I am writing to report a user on Tinder for serious harmful behaviour. This person contacted me through the platform and engaged in repeated harassment, including threatening messages.</p>
+            <p>The behaviour occurred over a period of time on this platform. I have screenshots and other evidence available. The profile details are included below.</p>
+            <p>I request that you investigate this report promptly and take appropriate action to protect other users. I am aware that this report goes to your trust and safety team and not to the police.</p>
+            <span class="anon-line">I wish my identity to remain anonymous and request that my details are not disclosed to the person being reported or to any third party.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EVIDENCE CHECKLIST -->
+    <div class="content-section">
+      <div class="content-section-title">Evidence to include with your report</div>
+      <div class="checklist">
+        <div class="check-item checked" onclick="toggleCheck(this)">
+          <div class="check-box">✓</div>
+          <div class="check-text">Screenshots of messages or their profile</div>
+          <div class="check-badge badge-rec">Recommended</div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">Their username or profile URL on this platform</div>
+          <div class="check-badge badge-help">Helpful</div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">Dates and timeframe of the behaviour</div>
+          <div class="check-badge badge-help">Helpful</div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">Links to news reports or court records if available</div>
+          <div class="check-badge badge-opt">Optional</div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">Any other social media profiles you're aware of</div>
+          <div class="check-badge badge-opt">Optional</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEXT PLATFORM -->
+    <div class="next-platform">
+      <div class="next-platform-text">Done with Tinder? Move to <strong>Hinge</strong> — 3 platforms remaining.</div>
+      <button class="btn-next" onclick="switchToHinge()">
+        Next: Hinge
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5H11M7 2.5L11 6.5L7 10.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <!-- POLICE + SUPPORT -->
+    <div class="bottom-panel">
+      <div class="panel-card">
+        <div class="panel-title">Reporting to the police</div>
+        <div class="panel-body">Reporting to a dating app and reporting to the police are separate. You can do one, both, or neither — it's your choice. If you're not sure whether to report to police, support organisations can help you think through your options.</div>
+        <a href="https://www.victimsupport.org.uk/help-and-support/reporting-crime" target="_blank" class="panel-link">
+          How to report to police →
+        </a>
+      </div>
+      <div class="panel-card">
+        <div class="panel-title">Specialist support</div>
+        <div class="panel-body">These organisations offer free, confidential support — whether or not you decide to report anywhere.</div>
+        <div class="org-pills">
+          <a href="https://www.victimsupport.org.uk" target="_blank" class="org-pill">Victim Support</a>
+          <a href="https://www.womensaid.org.uk" target="_blank" class="org-pill">Women's Aid</a>
+          <a href="https://rapecrisis.org.uk" target="_blank" class="org-pill">Rape Crisis</a>
+          <a href="https://www.stalkinghelpline.org" target="_blank" class="org-pill">Stalking Helpline</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">Support Report · Not legal advice · Not a police report · Nothing is stored</div>
+  <a href="#" class="footer-feedback">Give feedback on this tool</a>
+</footer>
+
+<script>
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+    const box = el.querySelector('.check-box');
+    box.textContent = el.classList.contains('checked') ? '✓' : '';
+  }
+
+  function copyTemplate() {
+    const content = document.getElementById('template-content');
+    const text = content.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copy-btn');
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copy all';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+
+  function switchPlatform(btn, platform) {
+    document.querySelectorAll('.platform-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const titles = {
+      tinder: ['Tinder', 'Match Group · In-app reporting and external form available'],
+      hinge: ['Hinge', 'Match Group · In-app reporting available'],
+      bumble: ['Bumble', 'Bumble Group · In-app reporting and web form available'],
+      badoo: ['Badoo', 'Bumble Group · In-app and web reporting available']
+    };
+    if (titles[platform]) {
+      document.getElementById('platform-title').textContent = titles[platform][0];
+      document.getElementById('platform-meta').textContent = titles[platform][1];
+    }
+  }
+
+  function switchToHinge() {
+    const hingeBtn = document.querySelectorAll('.platform-btn')[1];
+    switchPlatform(hingeBtn, 'hinge');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      window.location.href = 'https://www.bbc.co.uk/weather';
+    }
+  });
+</script>
+
+</body>
+</html>
